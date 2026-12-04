@@ -70,12 +70,12 @@
     <!-- HT-BRO-FIX hub-100bai: bo loc hub tai phan trang het toan bo bai thay vi 100 bai moi nhat (blog vuot 100 bai, bai MyTime cu nhat rot khoi khung tai -> loc trong). -->
     <style id='ht-list-layout-guard'>
       html.ht-js:not(.ht-ui-ready) body::before{
-        content:'';position:fixed;inset:0;background:#fff;z-index:99999;
+        content:&#39;&#39;;position:fixed;inset:0;background:#fff;z-index:99999;
       }
       html.ht-dark:not(.ht-ui-ready) body::before{background:#1a1a1a;}
-      /* HT-BRO-FIX v141: chong nhay thumbnail trang chu — an thumbnail goc tu paint dau tien,
+      /* HT-BRO-FIX v141: chong nhay thumbnail trang chu &#8212; an thumbnail goc tu paint dau tien,
          chi hien lai khi JS xu ly xong (gan .ht-smart-thumbnail) hoac thay bang placeholder.
-         Tat JS -> khong co class ht-js -> thumbnail hien binh thuong nhu Blogger render. */
+         Tat JS -&gt; khong co class ht-js -&gt; thumbnail hien binh thuong nhu Blogger render. */
       html.ht-js body.ht-home #Blog1 .snippet-thumbnail,
       html.ht-js body.ht-home #FeaturedPost1 .snippet-thumbnail{visibility:hidden!important}
       html.ht-js body.ht-home #Blog1 .snippet-thumbnail.ht-smart-thumbnail,
@@ -104,7 +104,7 @@
 <Group description="Page Text">
   <Variable name="body.text.font" description="Font"
       type="font"
-      default="15px 'Be Vietnam Pro', sans-serif"  value="15px 'Be Vietnam Pro', sans-serif"/>
+      default="15px 'Be Vietnam Pro', sans-serif"  value="15px &#39;Be Vietnam Pro&#39;, sans-serif"/>
   <Variable name="body.text.color" description="Color"
       type="color"
       default="#757575"  value="#9ba2a8"/>
@@ -9096,7 +9096,7 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
               <a class='ht-dd-cta' href='/search'><span>Xem tất cả hướng dẫn</span><span aria-hidden='true'>&#8250;</span></a>
             </div>
           </div>
-          <a href='https://script.google.com/macros/s/AKfycbyO017m5s-7XrqugEp7TTrck86NMqu4-OA2Le8DWQBG77NAy45BBeCX4CHdJJ881yqg/exec' target='_blank' rel='noopener'>Kiểm tra</a><a href='/p/cong-cu-ky-thuat.html'>Công cụ</a>
+          <a href='https://script.google.com/macros/s/AKfycbyO017m5s-7XrqugEp7TTrck86NMqu4-OA2Le8DWQBG77NAy45BBeCX4CHdJJ881yqg/exec' rel='noopener' target='_blank'>Kiểm tra</a><a href='/p/cong-cu-ky-thuat.html'>Công cụ</a>
         </nav>
         <div class='ht-actions'>
           <label class='ht-theme' for='htThemeToggle' id='htThemeButton' title='Đổi giao diện sáng tối'><span class='ht-theme-orb'/><span class='ht-theme-cloud'/><span class='ht-theme-stars'/></label>
@@ -9524,14 +9524,10 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
                   <b:widget id='Blog1' locked='true' title='Bài đăng trên Blog' type='Blog' version='2' visible='true'>
                     <b:widget-settings>
                       <b:widget-setting name='showDateHeader'>false</b:widget-setting>
-                      <b:widget-setting name='style.textcolor'>#ffffff</b:widget-setting>
                       <b:widget-setting name='showShareButtons'>true</b:widget-setting>
                       <b:widget-setting name='showCommentLink'>true</b:widget-setting>
-                      <b:widget-setting name='style.urlcolor'>#ffffff</b:widget-setting>
                       <b:widget-setting name='showAuthor'>false</b:widget-setting>
-                      <b:widget-setting name='style.linkcolor'>#ffffff</b:widget-setting>
                       <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
-                      <b:widget-setting name='style.bgcolor'>#ffffff</b:widget-setting>
                       <b:widget-setting name='timestampLabel'>-</b:widget-setting>
                       <b:widget-setting name='reactionsLabel'/>
                       <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
@@ -9542,7 +9538,6 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
                       <b:widget-setting name='showTimestamp'>false</b:widget-setting>
                       <b:widget-setting name='postsPerAd'>1</b:widget-setting>
                       <b:widget-setting name='showBacklinks'>false</b:widget-setting>
-                      <b:widget-setting name='style.bordercolor'>#ffffff</b:widget-setting>
                       <b:widget-setting name='showInlineAds'>false</b:widget-setting>
                       <b:widget-setting name='showReactions'>false</b:widget-setting>
                     </b:widget-settings>
@@ -9586,6 +9581,21 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
   <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
     <b:include name='platformShare'/>
   </b:with>
+</b:includable>
+                    <b:includable id='breadcrumbJSONLD' var='post'>
+  <b:if cond='data:view.isPost'>
+    <script type='application/ld+json'>
+    {
+      &quot;@context&quot;: &quot;https://schema.org&quot;,
+      &quot;@type&quot;: &quot;BreadcrumbList&quot;,
+      &quot;itemListElement&quot;: [
+        {&quot;@type&quot;: &quot;ListItem&quot;, &quot;position&quot;: 1, &quot;name&quot;: &quot;Trang chủ&quot;, &quot;item&quot;: &quot;<data:blog.homepageUrl/>&quot;},
+        <b:loop index='htLabelIndex' values='data:post.labels' var='label'><b:if cond='data:htLabelIndex == 0'>{&quot;@type&quot;: &quot;ListItem&quot;, &quot;position&quot;: 2, &quot;name&quot;: &quot;<data:label.name.jsonEscaped/>&quot;, &quot;item&quot;: &quot;<data:label.url/>&quot;},</b:if></b:loop>
+        {&quot;@type&quot;: &quot;ListItem&quot;, &quot;position&quot;: <b:if cond='data:post.labels'>3<b:else/>2</b:if>, &quot;name&quot;: &quot;<data:post.title.jsonEscaped/>&quot;, &quot;item&quot;: &quot;<data:post.url.canonical/>&quot;}
+      ]
+    }
+    </script>
+  </b:if>
 </b:includable>
                     <b:includable id='bylineByName' var='byline'>
   <b:switch var='data:byline.name'>
@@ -9822,6 +9832,52 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
           <b:include name='super.headerByline'/>
         </b:includable>
                     <b:includable id='homePageLink'><b:comment>Don&#39;t show</b:comment></b:includable>
+                    <b:includable id='htCoffeeCard' var='post'>
+  <!-- HT-BRO-FIX 2026-11-22 (moi-ca-phe): the moi ca phe cuoi bai viet, kieu CCDF -->
+  <div class='ht-coffee-card' data-ht-coffee-card=''>
+    <div>
+      <p class='ht-coffee-eyebrow'>GÓC NHỎ TỪ HÙNG &#183; HOÀN TOÀN MIỄN PHÍ</p>
+      <p class='ht-coffee-body'>Blog, hướng dẫn và công cụ trên trang đều do mình tự làm và chia sẻ miễn phí để anh em kỹ thuật cùng dùng. Nếu bài viết này giúp bạn gỡ được lỗi, bạn có thể mời mình ly cà phê để mình có thêm động lực viết tiếp nhé.</p>
+    </div>
+    <button class='ht-coffee-btn' data-ht-coffee-open='' type='button'>&#9749; Mời Hùng ly cà phê</button>
+  </div>
+  <div aria-labelledby='htCoffeeModalTitle' aria-modal='true' class='ht-coffee-modal' data-ht-coffee-modal='' role='dialog'>
+    <div class='ht-coffee-modal-box'>
+      <button aria-label='Đóng' class='ht-coffee-close' data-ht-coffee-close='' type='button'>&#215;</button>
+      <h2 id='htCoffeeModalTitle'>Tiếp sức cho những bài viết tiếp theo</h2>
+      <p>Mọi bài viết và công cụ ở đây luôn miễn phí. Nếu bạn thấy có ích và muốn ủng hộ một chút để mình có thêm động lực và chi phí duy trì blog, mình thật sự rất cảm kích. Cảm ơn bạn nhiều nhé!</p>
+      <div class='ht-coffee-qr'><img alt='Mã VietQR ủng hộ' height='200' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIPfTDGpec8u6fjwQLPC98d0xVTr1NlCZHOYrSdx8Rcwyb47wGM6HN974e2cs-Cj23MFuEoYc17y4z539P2E0it4IgGOmmWp5QTzHYYWxw-joiT3_0KzX0m5JS5pfa9yXJa1b_qRMngDrgcml3lXEms3NNp1-4W2QEMKYHlzhoTBxG9ePhvR749XkZ2Hgi/s400/hungtran38-MB-VietQR-clean.png' width='200'/></div>
+      <p class='ht-coffee-bank'><b>MB Bank &#183; TRAN VAN HUNG</b><br/>Quét mã bằng app ngân hàng &#8212; số tiền tùy bạn.</p>
+      <p class='ht-coffee-account'><code>0997 &#8226;&#8226;&#8226;&#8226; &#8226;&#8226;&#8226;&#8226;</code> <button data-ht-coffee-copy='' type='button'>Sao chép STK</button></p>
+      <p class='ht-coffee-hint'>Số tài khoản đầy đủ nằm trong mã QR. Không thu thập thông tin người ủng hộ.</p>
+    </div>
+  </div>
+  <script>//<![CDATA[
+  (function(){
+    var ACCOUNT='099709948888';
+    var card=document.querySelector('[data-ht-coffee-card]');
+    if(!card){return;}
+    var modal=document.querySelector('[data-ht-coffee-modal]');
+    var openBtn=card.querySelector('[data-ht-coffee-open]');
+    function openModal(){modal.classList.add('ht-coffee-open');}
+    function closeModal(){modal.classList.remove('ht-coffee-open');}
+    if(openBtn){openBtn.addEventListener('click',openModal);}
+    var x=modal.querySelector('[data-ht-coffee-close]');
+    if(x){x.addEventListener('click',closeModal);}
+    modal.addEventListener('click',function(e){if(e.target===modal){closeModal();}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();}});
+    var copyBtn=modal.querySelector('[data-ht-coffee-copy]');
+    if(copyBtn){
+      copyBtn.addEventListener('click',function(){
+        function done(){copyBtn.textContent='Đã sao chép';setTimeout(function(){copyBtn.textContent='Sao chép STK';},2000);}
+        function fallback(){var ta=document.createElement('textarea');ta.value=ACCOUNT;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(err){}document.body.removeChild(ta);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ACCOUNT).then(done,function(){fallback();});}
+        else{fallback();}
+      });
+    }
+  })();
+  //]]></script>
+</b:includable>
                     <b:includable id='htPostActions' var='post'>
   <div aria-label='Công cụ bài viết' class='ht-post-actions ht-post-actions-native' role='group'>
     <button class='ht-button-content ht-zalo-direct' data-share='zalo' type='button'>
@@ -9905,53 +9961,6 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
     <b:include data='post' name='postFooter'/>
   </div>
 </b:includable>
-                    <b:includable id='htCoffeeCard' var='post'>
-  <!-- HT-BRO-FIX 2026-11-22 (moi-ca-phe): the moi ca phe cuoi bai viet, kieu CCDF -->
-  <div class='ht-coffee-card' data-ht-coffee-card=''>
-    <div>
-      <p class='ht-coffee-eyebrow'>G&#211;C NH&#7886; T&#7914; H&#217;NG &#183; HO&#192;N TO&#192;N MI&#7876;N PH&#205;</p>
-      <p class='ht-coffee-body'>Blog, h&#432;&#7899;ng d&#7851;n v&#224; c&#244;ng c&#7909; tr&#234;n trang &#273;&#7873;u do m&#236;nh t&#7921; l&#224;m v&#224; chia s&#7867; mi&#7877;n ph&#237; &#273;&#7875; anh em k&#7929; thu&#7853;t c&#249;ng d&#249;ng. N&#7871;u b&#224;i vi&#7871;t n&#224;y gi&#250;p b&#7841;n g&#7905; &#273;&#432;&#7907;c l&#7895;i, b&#7841;n c&#243; th&#7875; m&#7901;i m&#236;nh ly c&#224; ph&#234; &#273;&#7875; m&#236;nh c&#243; th&#234;m &#273;&#7897;ng l&#7921;c vi&#7871;t ti&#7871;p nh&#233;.</p>
-    </div>
-    <button class='ht-coffee-btn' type='button' data-ht-coffee-open=''>&#9749; M&#7901;i H&#249;ng ly c&#224; ph&#234;</button>
-  </div>
-  <div class='ht-coffee-modal' data-ht-coffee-modal='' role='dialog' aria-modal='true' aria-labelledby='htCoffeeModalTitle'>
-    <div class='ht-coffee-modal-box'>
-      <button class='ht-coffee-close' type='button' data-ht-coffee-close='' aria-label='&#272;&#243;ng'>&#215;</button>
-      <h2 id='htCoffeeModalTitle'>Ti&#7871;p s&#7913;c cho nh&#7919;ng b&#224;i vi&#7871;t ti&#7871;p theo</h2>
-      <p>M&#7885;i b&#224;i vi&#7871;t v&#224; c&#244;ng c&#7909; &#7903; &#273;&#226;y lu&#244;n mi&#7877;n ph&#237;. N&#7871;u b&#7841;n th&#7845;y c&#243; &#237;ch v&#224; mu&#7889;n &#7911;ng h&#7897; m&#7897;t ch&#250;t &#273;&#7875; m&#236;nh c&#243; th&#234;m &#273;&#7897;ng l&#7921;c v&#224; chi ph&#237; duy tr&#236; blog, m&#236;nh th&#7853;t s&#7921; r&#7845;t c&#7843;m k&#237;ch. C&#7843;m &#417;n b&#7841;n nhi&#7873;u nh&#233;!</p>
-      <div class='ht-coffee-qr'><img src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIPfTDGpec8u6fjwQLPC98d0xVTr1NlCZHOYrSdx8Rcwyb47wGM6HN974e2cs-Cj23MFuEoYc17y4z539P2E0it4IgGOmmWp5QTzHYYWxw-joiT3_0KzX0m5JS5pfa9yXJa1b_qRMngDrgcml3lXEms3NNp1-4W2QEMKYHlzhoTBxG9ePhvR749XkZ2Hgi/s400/hungtran38-MB-VietQR-clean.png' width='200' height='200' alt='M&#227; VietQR &#7911;ng h&#7897;' loading='lazy'/></div>
-      <p class='ht-coffee-bank'><b>MB Bank &#183; TRAN VAN HUNG</b><br/>Qu&#233;t m&#227; b&#7857;ng app ng&#226;n h&#224;ng &#8212; s&#7889; ti&#7873;n t&#249;y b&#7841;n.</p>
-      <p class='ht-coffee-account'><code>0997 &#8226;&#8226;&#8226;&#8226; &#8226;&#8226;&#8226;&#8226;</code> <button type='button' data-ht-coffee-copy=''>Sao ch&#233;p STK</button></p>
-      <p class='ht-coffee-hint'>S&#7889; t&#224;i kho&#7843;n &#273;&#7847;y &#273;&#7911; n&#7857;m trong m&#227; QR. Kh&#244;ng thu th&#7853;p th&#244;ng tin ng&#432;&#7901;i &#7911;ng h&#7897;.</p>
-    </div>
-  </div>
-  <script>//<![CDATA[
-  (function(){
-    var ACCOUNT='099709948888';
-    var card=document.querySelector('[data-ht-coffee-card]');
-    if(!card){return;}
-    var modal=document.querySelector('[data-ht-coffee-modal]');
-    var openBtn=card.querySelector('[data-ht-coffee-open]');
-    function openModal(){modal.classList.add('ht-coffee-open');}
-    function closeModal(){modal.classList.remove('ht-coffee-open');}
-    if(openBtn){openBtn.addEventListener('click',openModal);}
-    var x=modal.querySelector('[data-ht-coffee-close]');
-    if(x){x.addEventListener('click',closeModal);}
-    modal.addEventListener('click',function(e){if(e.target===modal){closeModal();}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();}});
-    var copyBtn=modal.querySelector('[data-ht-coffee-copy]');
-    if(copyBtn){
-      copyBtn.addEventListener('click',function(){
-        function done(){copyBtn.textContent='Đã sao chép';setTimeout(function(){copyBtn.textContent='Sao chép STK';},2000);}
-        function fallback(){var ta=document.createElement('textarea');ta.value=ACCOUNT;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(err){}document.body.removeChild(ta);}
-        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ACCOUNT).then(done,function(){fallback();});}
-        else{fallback();}
-      });
-    }
-  })();
-  //]]></script>
-</b:includable>
-
                     <b:includable id='postAuthor'>
   <span class='byline post-author vcard'>
     <span class='post-author-label'>
@@ -10069,21 +10078,6 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
                     <b:includable id='postMeta' var='post'>
   <b:include cond='data:view.isPost' data='post' name='postMetadataJSON'/>
   <b:include cond='data:view.isPost' data='post' name='breadcrumbJSONLD'/>
-</b:includable>
-                    <b:includable id='breadcrumbJSONLD' var='post'>
-  <b:if cond='data:view.isPost'>
-    <script type='application/ld+json'>
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "<data:blog.homepageUrl/>"},
-        <b:loop index='htLabelIndex' values='data:post.labels' var='label'><b:if cond='data:htLabelIndex == 0'>{"@type": "ListItem", "position": 2, "name": "<data:label.name.jsonEscaped/>", "item": "<data:label.url/>"},</b:if></b:loop>
-        {"@type": "ListItem", "position": <b:if cond='data:post.labels'>3<b:else/>2</b:if>, "name": "<data:post.title.jsonEscaped/>", "item": "<data:post.url.canonical/>"}
-      ]
-    }
-    </script>
-  </b:if>
 </b:includable>
                     <b:includable id='postMetadataJSONImage'>
   &quot;image&quot;: {
@@ -10255,7 +10249,6 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
   </section>
 </b:includable>
                     <b:includable id='tooltipCss'>
-  <!-- LINT.IfChange -->
   <style>
     .post-body a.b-tooltip-container {
       position: relative;
@@ -10290,7 +10283,6 @@ body.item-view #Blog1 .ht-post-actions-native .ht-print-button ~ .ht-print-butto
       }
     }
   </style>
-  <!-- LINT.ThenChange(//depot/google3/java/com/google/blogger/b2/layouts/widgets/v2-style.css) -->
 </b:includable>
                   </b:widget>
                   <b:widget cond='data:view.isPost and data:posts any (p =&gt; p.id != data:view.postId)' id='PopularPosts1' locked='true' title='Bài viết liên quan' type='PopularPosts' version='2' visible='true'>
@@ -13791,7 +13783,7 @@ function autoFillPublicIp(){
     })();
     //]]></script>
 
-<!-- HT-BRO-FIX: Chatbot hỗ trợ (Giai đoạn 1 — tìm kiếm trong bài viết) -->
+<!-- HT-BRO-FIX: Chatbot hỗ trợ (Giai đoạn 1 &#8212; tìm kiếm trong bài viết) -->
 <!-- HT-BRO-FIX 2026-11-01: hỏi lại + nhớ ngữ cảnh (cách B) -->
 <style>
 #ht-chat-btn{position:fixed;right:18px;bottom:84px;width:56px;height:56px;border-radius:50%;background:#2E7D32;color:#fff;border:none;cursor:pointer;font-size:26px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.25)}
@@ -13808,20 +13800,20 @@ function autoFillPublicIp(){
 #ht-chat-input{flex:1;border:none;padding:12px;font-size:14px;outline:none;font-family:inherit}
 #ht-chat-send{background:#2E7D32;color:#fff;border:none;padding:0 18px;cursor:pointer;font-size:14px}
 
-/* HT-BRO-FIX 2026-11-06 nut-noi-mobile: nut chat 56px -> 44px, doi xuong bottom 70px (het che nhan the kho mobile); hop chat doi theo giu khoang 12px; them padding-bottom 120px cho luoi the kho de the cuoi khong bi nut che khi cuon toi day. Dat ngay sau rule goc #ht-chat-btn/#ht-chat-box de thang cascade (rule goc o cuoi file). Nut backtop xu ly o khoi !important @media(max-width:760px). */
+/* HT-BRO-FIX 2026-11-06 nut-noi-mobile: nut chat 56px -&gt; 44px, doi xuong bottom 70px (het che nhan the kho mobile); hop chat doi theo giu khoang 12px; them padding-bottom 120px cho luoi the kho de the cuoi khong bi nut che khi cuon toi day. Dat ngay sau rule goc #ht-chat-btn/#ht-chat-box de thang cascade (rule goc o cuoi file). Nut backtop xu ly o khoi !important @media(max-width:760px). */
 @media(max-width:620px){
   #ht-chat-btn{right:12px;bottom:70px;width:44px;height:44px;font-size:20px}
   #ht-chat-box{bottom:126px}
   body.ht-download-page #htSoftwareLibrary{padding-bottom:120px}
 }
 </style>
-<button id="ht-chat-btn" title="Hỏi đáp" onclick="htChatToggle()">💬</button>
-<div id="ht-chat-box">
-  <div id="ht-chat-head">Trợ lý Hùng Trần<small>Hỏi về camera, máy chấm công, mạng…</small></div>
-  <div id="ht-chat-msgs"></div>
-  <form id="ht-chat-form" onsubmit="htChatSend(event)">
-    <input id="ht-chat-input" placeholder="Nhập câu hỏi…" autocomplete="off"/>
-    <button id="ht-chat-send" type="submit">Gửi</button>
+<button id='ht-chat-btn' onclick='htChatToggle()' title='Hỏi đáp'>💬</button>
+<div id='ht-chat-box'>
+  <div id='ht-chat-head'>Trợ lý Hùng Trần<small>Hỏi về camera, máy chấm công, mạng&#8230;</small></div>
+  <div id='ht-chat-msgs'/>
+  <form id='ht-chat-form' onsubmit='htChatSend(event)'>
+    <input autocomplete='off' id='ht-chat-input' placeholder='Nhập câu hỏi…'/>
+    <button id='ht-chat-send' type='submit'>Gửi</button>
   </form>
 </div>
 <script>
