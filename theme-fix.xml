@@ -6428,7 +6428,7 @@ body.ht-download-page #Blog1 .post-body > br:last-child{
   position:relative;
   overflow:hidden;
   padding:clamp(28px,5vw,58px);
-  /* HT-BRO-FIX 2026-12-01 (color-mix-fallback): fallback cho trinh duyet khong ho tro color-mix (Chrome <111, Win7 toi da Chrome 109) — neu khong co 2 dong nay thi background bi huy het, chu trang tren nen trang = vo hinh o che do sang. */
+  /* HT-BRO-FIX 2026-12-01 (color-mix-fallback) */
   border:1px solid #a9c7ae;
   border:1px solid color-mix(in srgb,var(--ht-accent) 24%,var(--ht-line));
   border-radius:32px;
